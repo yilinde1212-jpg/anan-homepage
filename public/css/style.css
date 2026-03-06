@@ -1,0 +1,304 @@
+/* 简约温馨 - 柔和的米白、浅粉、圆角 */
+:root {
+  --bg: #fdfaf6;
+  --card: #fffbf7;
+  --border: #f0e6dc;
+  --accent: #e8b4a0;
+  --accent-soft: #f5ddd2;
+  --text: #4a4039;
+  --text-light: #8b7d73;
+  --shadow: rgba(180, 140, 120, 0.08);
+  --radius: 16px;
+  --font: 'Noto Sans SC', -apple-system, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-weight: 400;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.page {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 24px 20px 48px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 导航 */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(253, 250, 246, 0.92);
+  backdrop-filter: blur(8px);
+  padding: 12px 0;
+  margin: -24px -20px 0;
+  padding-left: 20px;
+  padding-right: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.nav {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  padding: 8px 16px;
+  color: var(--text-light);
+  text-decoration: none;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: color 0.2s, background 0.2s;
+}
+
+.nav-link:hover {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+.nav-link.active {
+  color: var(--text);
+  background: var(--accent-soft);
+}
+
+/* 区块 */
+.main {
+  flex: 1;
+  padding-top: 32px;
+}
+
+.section {
+  margin-bottom: 48px;
+  scroll-margin-top: 70px;
+}
+
+.section-title {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px;
+  letter-spacing: 0.02em;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--text-light);
+  margin: 0 0 20px;
+}
+
+/* 宝宝信息卡片 */
+.baby-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 28px;
+  box-shadow: 0 4px 20px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.baby-avatar-wrap {
+  position: relative;
+  width: 120px;
+  height: 120px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--accent-soft);
+}
+
+.baby-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.baby-avatar.hidden {
+  display: none;
+}
+
+.avatar-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  font-size: 14px;
+}
+
+.avatar-placeholder.hidden {
+  display: none;
+}
+
+.baby-info .field {
+  margin-bottom: 16px;
+}
+
+.baby-info .field:last-of-type {
+  margin-bottom: 20px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  color: var(--text-light);
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text);
+  background: var(--bg);
+  transition: border-color 0.2s;
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 60px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+/* 按钮 */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #dd9f8a;
+}
+
+/* 添加表单 */
+.add-form {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  margin-bottom: 24px;
+}
+
+.add-form textarea {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  font-family: var(--font);
+  font-size: 14px;
+  color: var(--text);
+  background: var(--card);
+  resize: vertical;
+  min-height: 44px;
+}
+
+.add-form textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.add-form .btn {
+  flex-shrink: 0;
+}
+
+/* 列表 */
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  box-shadow: 0 2px 10px var(--shadow);
+  font-size: 15px;
+  color: var(--text);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.list li .time {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 8px;
+}
+
+.list .empty {
+  text-align: center;
+  color: var(--text-light);
+  padding: 32px 16px;
+  font-size: 14px;
+}
+
+/* 页脚 */
+.footer {
+  text-align: center;
+  padding: 24px 0;
+  color: var(--text-light);
+  font-size: 13px;
+  border-top: 1px solid var(--border);
+  margin-top: auto;
+}
+
+@media (min-width: 600px) {
+  .baby-card {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .baby-avatar-wrap {
+    margin: 0;
+    flex-shrink: 0;
+  }
+}
